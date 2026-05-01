@@ -1,0 +1,28 @@
+<div class="rehab-container">
+  <h2>Post-Disaster Rehabilitation (Point #10)</h2>
+  <p>Coordinating between Government Agencies and NGOs to prevent duplicated efforts.</p>
+
+  <div class="stats-row">
+    <div class="stat-card">Total Funds Disbursed: $2.4M</div>
+    <div class="stat-card warning">Gap Identified: Water Supply (Sector 2)</div>
+  </div>
+
+  <div class="project-grid">
+    <div class="project-card" *ngFor="let p of projects">
+      <h3>{{p.task}}</h3>
+      <p><strong>Location:</strong> {{p.area}}</p>
+      <p><strong>Lead Agency:</strong> {{p.agency}}</p>
+      
+      <div class="progress-bar">
+        <div class="fill" [style.width]="p.status"></div>
+      </div>
+      
+      <div class="card-footer">
+        <span>Status: {{p.status}}</span>
+        <span [class]="p.funds === 'Need Support' ? 'alert' : 'ok'">
+          Funding: {{p.funds}}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

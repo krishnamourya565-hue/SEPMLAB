@@ -1,0 +1,72 @@
+.list-wrapper { padding: 20px; max-width: 1000px; margin: auto; }
+.header-section { margin-bottom: 30px; }
+
+.project-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+th, td { padding: 15px; text-align: left; border-bottom: 1px solid #f0f0f0; }
+th { background-color: #f8f9fa; color: #333; font-weight: 600; }
+
+.type-tag {
+  background: #ebf5ff;
+  color: #007bff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.progress-container {
+  background: #eee;
+  border-radius: 10px;
+  height: 8px;
+  width: 120px;
+  margin-bottom: 4px;
+}
+
+.progress-bar { height: 100%; border-radius: 10px; transition: width 0.5s ease-in-out; }
+
+.status-label { font-size: 0.9rem; color: #666; font-style: italic; }
+.loading-container {
+  text-align: center;
+  padding: 50px;
+  color: #666;
+}
+
+.main-progress-bar {
+  width: 100%;
+  max-width: 400px;
+  height: 10px;
+  background-color: #eee;
+  border-radius: 5px;
+  margin: 20px auto;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  width: 30%;
+  height: 100%;
+  background-color: #3498db;
+  position: absolute;
+  animation: loading-animation 1.5s infinite ease-in-out;
+}
+
+@keyframes loading-animation {
+  0% { left: -30%; }
+  100% { left: 100%; }
+}
+
+.status-tag {
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}

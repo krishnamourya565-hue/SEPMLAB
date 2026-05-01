@@ -1,0 +1,45 @@
+<div class="dashboard-container">
+  <header>
+    <h2>Unified Command Center</h2>
+    <div class="stats">
+      <span class="badge critical">Critical: 1</span>
+      <span class="badge active">Active: 2</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card map-placeholder">
+      <h3>Live Incident Map (Problem #2 & #7)</h3>
+      <div class="map-box">
+        <p>Map Integration (Leaflet/Google) will load here.</p>
+        <small>Tracking rescue teams and drone imagery...</small>
+      </div>
+    </div>
+
+    <div class="card list-container">
+      <h3>Recent SOS Signals (Problem #8)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Type</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Priority</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of activeIncidents">
+            <td>#{{item.id}}</td>
+            <td>{{item.type}}</td>
+            <td>{{item.location}}</td>
+            <td>
+              <span [ngClass]="getStatusClass(item.status)">{{item.status}}</span>
+            </td>
+            <td><strong>{{item.priority}}</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

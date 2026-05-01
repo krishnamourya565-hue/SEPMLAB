@@ -1,0 +1,36 @@
+<div class="sos-card">
+  <h2>🚨 Emergency Distress Signal</h2>
+  <p>Fill this out quickly. Your location will be shared with responders.</p>
+
+  <form #sosForm="ngForm" (ngSubmit)="submitSOS()">
+    
+    <label>Full Name</label>
+    <input type="text" [(ngModel)]="request.citizenName" name="name" required placeholder="Who needs help?">
+
+    <label>Contact Number</label>
+    <input type="tel" [(ngModel)]="request.contactNumber" name="phone" required>
+
+    <label>Emergency Type</label>
+    <select [(ngModel)]="request.emergencyType" name="type">
+      <option value="Medical">Medical (Ambulance)</option>
+      <option value="Fire">Fire Hazard</option>
+      <option value="Flood">Natural Disaster / Flood</option>
+      <option value="Accident">Highway Accident</option>
+    </select>
+
+    <label>Preferred Language (Problem #5)</label>
+    <select [(ngModel)]="request.language" name="lang">
+      <option value="English">English</option>
+      <option value="Hindi">Hindi</option>
+      <option value="Spanish">Spanish</option>
+      </select>
+
+    <button type="button" class="btn-location" (click)='getLocation()'>
+      📍 Capture Current GPS Location
+    </button>
+
+    <button type="submit" class="btn-submit" [disabled]="!sosForm.valid">
+      SEND SOS NOW
+    </button>
+  </form>
+</div>

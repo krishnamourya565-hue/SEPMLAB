@@ -1,0 +1,32 @@
+.dashboard-container { padding: 10px; }
+header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; margin-bottom: 20px; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.card { background: #f9f9f9; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+
+.map-box { 
+  height: 300px; 
+  background: #e0e0e0; 
+  display: flex; 
+  flex-direction: column;
+  justify-content: center; 
+  align-items: center; 
+  border: 2px dashed #999;
+}
+
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { text-align: left; padding: 12px; border-bottom: 1px solid #ddd; }
+
+.status-pending { color: #d32f2f; font-weight: bold; }
+.status-dispatched { color: #f57c00; font-weight: bold; }
+.status-resolved { color: #388e3c; font-weight: bold; }
+
+.badge { padding: 5px 10px; border-radius: 4px; margin-left: 10px; color: white; }
+.critical { background: #d32f2f; }
+.active { background: #1976d2; }
+
+/* Responsive layout */
+@media (max-width: 800px) {
+  .grid { grid-template-columns: 1fr; }
+}

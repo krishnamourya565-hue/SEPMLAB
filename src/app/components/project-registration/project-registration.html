@@ -1,0 +1,31 @@
+<div class="registration-container">
+  <h2>📋 Register New Rehabilitation Project</h2>
+  <p>Help prevent duplication by logging your agency's activity.</p>
+
+  <form #projectForm="ngForm" (ngSubmit)="submitProject()">
+    <label>Agency / NGO Name</label>
+    <input type="text" [(ngModel)]="project.agencyName" name="agency" required placeholder="e.g. Red Cross">
+
+    <label>Type of Work (Point #10 Focus)</label>
+    <select [(ngModel)]="project.projectType" name="type">
+      <option value="Housing">Housing Reconstruction</option>
+      <option value="Health">Medical & Health Services</option>
+      <option value="Water">Water & Sanitation</option>
+      <option value="Education">School Repairs</option>
+      <option value="Infrastructure">Roads & Bridges</option>
+    </select>
+
+    <label>Target Location / Sector</label>
+    <input type="text" [(ngModel)]="project.location" name="loc" required placeholder="e.g. North Sector B">
+
+    <label>Allocated Budget ($)</label>
+    <input type="number" [(ngModel)]="project.budget" name="budget">
+
+    <label>Estimated Start Date</label>
+    <input type="date" [(ngModel)]="project.startDate" name="date">
+
+    <button type="submit" [disabled]="!projectForm.valid" class="submit-btn">
+      Confirm & Update Central Registry
+    </button>
+  </form>
+</div>

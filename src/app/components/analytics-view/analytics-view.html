@@ -1,0 +1,28 @@
+<div class="analytics-container">
+  <h2>📊 Recovery Gap Analysis</h2>
+  <p>Identifying sectors with low agency presence to ensure even distribution of aid.</p>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h3>Total Projects</h3>
+      <p class="big-num">{{totalProjects}}</p>
+    </div>
+    
+    <div class="stat-card warning">
+      <h3>Identified Gaps</h3>
+      <p>Areas with < 2 projects need immediate review.</p>
+    </div>
+  </div>
+
+  <div class="chart-box">
+    <h3>Project Distribution by Sector</h3>
+    <div *ngFor="let stat of locationStats" class="bar-row">
+      <div class="label">{{stat.location}}</div>
+      <div class="bar-container">
+        <div class="bar" [style.width.%]="(stat.projectCount / totalProjects) * 100">
+          {{stat.projectCount}}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

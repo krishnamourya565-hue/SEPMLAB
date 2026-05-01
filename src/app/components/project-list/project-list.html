@@ -1,0 +1,19 @@
+<tr *ngFor="let p of projects">
+  <td><strong>{{p.agencyName}}</strong></td>
+  
+  <td><span class="type-tag">{{p.projectType}}</span></td>
+  
+  <td>{{p.location}}</td>
+  
+  <td>
+    <div class="progress-container">
+      <div class="progress-bar" 
+           [style.width.%]="p.completion || 10" 
+           [style.background-color]="getProgressBarColor(p.completion || 10)">
+      </div>
+    </div>
+    <small>{{p.completion || 10}}% Complete</small>
+  </td>
+
+  <td><span class="status-label">{{p.status}}</span></td>
+</tr>
